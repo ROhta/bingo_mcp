@@ -12,6 +12,6 @@ includes: auto
 dependencies:
   mcp: []
   apm:
-    - ROhta/apm-config/base#9f32a707dfbbc90b879b1a23acb1c5f92474fbc1
-    - ROhta/apm-config/typescript#d9acfd6e44e473b4a84aab1bd569592bec21fe6b
+    - ROhta/apm-config/base#4959d9300becf6273d2cf5c11e5ec23386795d76
+    - ROhta/apm-config/typescript#4959d9300becf6273d2cf5c11e5ec23386795d76
     - ROhta/apm-config/mcp-toolkit#62a36277a1ff5371b9284bea3fc23e6147971df5

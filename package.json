@@ -21,7 +21,7 @@
 		"format:check": "vp fmt --check ."
 	},
 	"devDependencies": {
-		"@rohta/toolchain-config": "github:ROhta/apm-config#d9acfd6e44e473b4a84aab1bd569592bec21fe6b&path:/packages/toolchain-config",
+		"@rohta/toolchain-config": "github:ROhta/apm-config#4959d9300becf6273d2cf5c11e5ec23386795d76&path:/packages/toolchain-config",
 		"@types/node": "^26.6.12",
 		"esbuild": "^0.28.2",
 		"jsdom": "^31.3.0",

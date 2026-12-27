@@ -41,7 +41,7 @@ reviews:
         - vitest のテスト。テスト名が仕様を表現しているか、境界値・異常系がカバーされているか確認する。
   tools:
     eslint:
-      enabled: true
+      enabled: false # Vite+（Oxlint）へ移行済み。eslint.config.mjs は存在しない
     gitleaks:
       enabled: true
     markdownlint:

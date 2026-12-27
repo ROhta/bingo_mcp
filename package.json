@@ -12,57 +12,25 @@
 		"build:server": "tsc -p tsconfig.server.json",
 		"build": "pnpm build:widget && pnpm build:server",
 		"typecheck": "tsc -p tsconfig.json",
-		"test": "vitest run",
-		"test:watch": "vitest",
-		"prepare": "husky",
-		"lint": "eslint .",
-		"format": "prettier --write ."
+		"test": "vp test run",
+		"test:watch": "vp test",
+		"prepare": "vp config",
+		"lint": "vp lint .",
+		"format": "vp fmt .",
+		"check": "vp check",
+		"format:check": "vp fmt --check ."
 	},
 	"devDependencies": {
-		"@eslint/js": "^10.0.1",
-		"@tsconfig/strictest": "^2.0.8",
-		"@types/node": "^26.6.6",
+		"@tsconfig/strictest": "^2.0.9",
+		"@types/node": "^26.6.12",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.14.0",
-		"eslint-config-prettier": "^10.1.8",
-		"globals": "^17.14.0",
-		"husky": "^9.1.7",
-		"jsdom": "^31.0.0",
-		"lint-staged": "^17.6.0",
-		"prettier": "^3.9.10",
-		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.72.1",
-		"vitest": "^5.0.5"
+		"jsdom": "^31.3.0",
+		"typescript": "^7.1.2",
+		"vite-plus": "catalog:"
 	},
 	"dependencies": {
-		"@modelcontextprotocol/ext-apps": "^2.0.4",
-		"@modelcontextprotocol/server": "^2.4.0",
+		"@modelcontextprotocol/ext-apps": "^2.2.0",
+		"@modelcontextprotocol/server": "^2.6.0",
 		"zod": "^4.6.7"
-	},
-	"prettier": {
-		"printWidth": 1000,
-		"tabWidth": 2,
-		"useTabs": true,
-		"semi": false,
-		"singleQuote": false,
-		"quoteProps": "as-needed",
-		"trailingComma": "all",
-		"bracketSpacing": false,
-		"bracketSameLine": false,
-		"arrowParens": "avoid",
-		"proseWrap": "always",
-		"endOfLine": "lf"
-	},
-	"lint-staged": {
-		"*.{ts,mjs,cjs}": [
-			"eslint --fix",
-			"prettier --write"
-		],
-		"*.{html,css,json,md}": [
-			"prettier --write"
-		],
-		"!(pnpm-lock).{yml,yaml}": [
-			"prettier --write"
-		]
 	}
 }

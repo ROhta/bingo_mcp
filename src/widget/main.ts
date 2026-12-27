@@ -207,4 +207,4 @@ element("draw").addEventListener("click", async () => {
 	}
 })
 
-app.connect()
+void app.connect()

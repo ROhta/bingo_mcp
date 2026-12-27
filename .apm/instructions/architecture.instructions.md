@@ -22,7 +22,7 @@ Claude のグラフィカルクライアント（claude.ai web / Claude Desktop�
 - **widget 側だけ**が `@vendor/bingo/numberList` を import して実行し、本家の抽選挙動を忠実に再現する。
 - **server 側**は `NumberList` を import せず、`src/widget/card.ts` の `randomIndex` を使って抽選する（`drawFromState`）。`randomIndex` は本家 `NumberList.generateRandomNumber` の式を「import せず再現」したもの。
 - これにより server は submodule のチェックアウト無しでもビルド・抽選できる。
-- alias 配線は **3 箇所**: `tsconfig.json`（paths＋include）/ `esbuild.mjs`（alias）/ `vitest.config.ts`（resolve.alias）。いずれも絶対パス化する（cwd 依存回避）。
+- alias 配線は **3 箇所**: `tsconfig.json`（paths＋include）/ `esbuild.mjs`（alias）/ `vite.config.ts`（resolve.alias）。いずれも絶対パス化する（cwd 依存回避）。
 
 ## 乱数と公平性（`randomIndex` の契約）
 
@@ -42,7 +42,8 @@ Claude のグラフィカルクライアント（claude.ai web / Claude Desktop�
 | 書き込み（resume seed）    | `seedLocalStorage` → `assertBingoNumbers`（`src/widget/hydrate.ts`） | **厳格**: 非配列・非整数・`[1,75]` 範囲外を throw |
 | 読み取り（resume restore） | `new NumberList()` の getter（vendored）                             | **寛容**: 非配列は黙って `[]` に縮退              |
 
-untrusted な入力はサーバー由来の `state`（MCP `structuredContent`）で、widget が localStorage に書き込む瞬間に `seedLocalStorage` が検証する（信頼境界＝入口）。widget が `new NumberList()` を作るのは常に seed 成功直後なので、寛容な読み取りが見るのは検証済みの自前データだけ。将来読み取り側にも厳格さが要るなら `assertBingoNumbers` 相当を読み取り口にも設けること。
+untrusted な入力はサーバー由来の `state`（MCP `structuredContent`）で、widget が localStorage に書き込む瞬間に `seedLocalStorage` が検証する（信頼境界＝入口）。widget が `new NumberList()` を作るのは常に seed 成功直後なので、寛容な読み取りが見るのは検証済みの自前データだけ。将来読み取り側にも厳格さが要るなら
+`assertBingoNumbers` 相当を読み取り口にも設けること。
 
 ## MCP ツール（`src/server/index.ts`）
 
@@ -57,4 +58,5 @@ untrusted な入力はサーバー由来の `state`（MCP `structuredContent`）
 
 ## 状態権威（C案）と単一盤面
 
-MCP Apps の View はターンごとに破棄・再生成され（`ui/resource-teardown`）、状態永続化 API は未定義。そのため **サーバーが平データのチェックポイント（`GameState`）を保持**し、widget が各 render で再シードして `NumberList` を実行、結果をサーバーへ同期する（C案）。現状は単一盤面ポリシー（`index.ts` の `let game`）。stateful HTTP 化（複数セッション分離）は将来課題。
+MCP Apps の View はターンごとに破棄・再生成され（`ui/resource-teardown`）、状態永続化 API は未定義。そのため **サーバーが平データのチェックポイント（`GameState`）を保持**し、widget が各 render で再シードして `NumberList` を実行、結果をサーバーへ同期する（C案）。現状は単一盤面ポリシー（`index.ts` の
+`let game`）。stateful HTTP 化（複数セッション分離）は将来課題。

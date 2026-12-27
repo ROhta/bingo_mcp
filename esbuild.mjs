@@ -10,7 +10,7 @@ const result = await esbuild.build({
 	target: "es2022",
 	write: false,
 	loader: {".mp3": "dataurl"}, // 演出音は data: URL でインライン化（CSP resourceDomains 回避）
-	// 相対 alias は cwd 依存になるため絶対パス化（vitest.config.ts と同方式）
+	// 相対 alias は cwd 依存になるため絶対パス化（vite.config.ts と同方式）
 	alias: {
 		"@vendor/bingo/numberList": fileURLToPath(new URL("./vendor/bingo/src/ts/numberList.ts", import.meta.url)),
 	},

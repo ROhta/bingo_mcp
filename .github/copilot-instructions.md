@@ -4,4 +4,4 @@
 
 PR レビュー方針は [`.github/instructions/pr-review.instructions.md`](instructions/pr-review.instructions.md)（共通指示は `ROhta/apm-config/base` が Source of Truth）を参照してください。
 
-> このファイルは APM の管理対象外スタブです（Copilot Code Review が `AGENTS.md` を読まないための入口）。指示本体は `.apm/instructions/` を編集し `apm install` で再生成します。
+> このファイルは APM の管理対象外スタブです（`AGENTS.md` は追跡しない生成物で、クラウドの Copilot Code Review に届かないため、その入口として置く）。指示本体は `.apm/instructions/` を編集し `apm install` で再生成します。

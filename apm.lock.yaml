@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-27T06:37:39.327699+00:00'
+generated_at: '2026-12-27T07:24:35.048071+00:00'
 apm_version: 1.0.2
 manifest_targets:
 - claude
@@ -2864,7 +2864,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e8fdfb518fae9f81f75d0f27e23c54b9c17dae72638c75813929fe091b9f6fc6
+  content_hash: sha256:b21068d4d78183de4902a289a10bfbdee77c01aef9f9c035591ad1bb1eb3303d
 - kind: project-relative
   target: copilot
   value: .github/instructions/commit-pr.instructions.md
@@ -3148,6 +3148,6 @@ local_deployed_files:
 local_deployed_file_hashes:
   .claude/rules/development.md: sha256:4ebcc4c568e236a3f527cab0da2615c48a2fb3cf0236db46fe10483586db4c97
   .claude/rules/widget.md: sha256:2ea51049f5f559e3fb47cb49a7e8d03c4a1b35a46e718d44396b0f95b75bc85d
-  .github/instructions/architecture.instructions.md: sha256:e8fdfb518fae9f81f75d0f27e23c54b9c17dae72638c75813929fe091b9f6fc6
+  .github/instructions/architecture.instructions.md: sha256:b21068d4d78183de4902a289a10bfbdee77c01aef9f9c035591ad1bb1eb3303d
   .github/instructions/development.instructions.md: sha256:d60544775c403cb3868dec346a581e1a81e76ffb73747f824d1373e3175e15de
   .github/instructions/widget.instructions.md: sha256:e9b9cd3784d6f651a8766479eb5bda2fafb0d1c04290c35be1e790df308a600c

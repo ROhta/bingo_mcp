@@ -1,18 +1,12 @@
 {
-	"extends": "@tsconfig/strictest/tsconfig.json",
+	"extends": "@rohta/toolchain-config/tsconfig.json",
 	"compilerOptions": {
-		"target": "ES2025",
 		"module": "ESNext",
 		"moduleResolution": "Bundler",
 		"types": ["node"],
 		"noEmit": true,
-		"declaration": true,
-		"verbatimModuleSyntax": true,
 		"rewriteRelativeImportExtensions": true,
 		"isolatedDeclarations": true,
-		"erasableSyntaxOnly": true,
-		"moduleDetection": "force",
-		"allowJs": false,
 		"paths": {"@vendor/bingo/numberList": ["./vendor/bingo/src/ts/numberList.ts"]}
 	},
 	"include": ["src/**/*.ts", "vendor/bingo/src/ts/numberList.ts"]

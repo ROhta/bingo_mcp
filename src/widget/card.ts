@@ -1,6 +1,6 @@
-// 相対 import は .js 付き: card.ts は server ビルド(tsc→Node ESM)のグラフに入るため
-// 実行時解決に拡張子が要る（widget 専用ファイルは esbuild が inline するため任意）。
-import {type Card, type Cell, COLUMN_RANGES, type Judgement, type Line} from "../shared/types.js"
+// 相対 import は .ts 付き: card.ts は server ビルド(tsc→Node ESM)のグラフに入るため
+// 実行時解決に拡張子が要る。tsc が rewriteRelativeImportExtensions で .js へ書き換える。
+import {type Card, type Cell, COLUMN_RANGES, type Judgement, type Line} from "../shared/types.ts"
 
 /** crypto による [0, maxExclusive) の実用上ほぼ一様な乱数（maxExclusive>=1 前提）。card 生成と server 抽選で分布を共有する単一実装。 */
 export function randomIndex(maxExclusive: number): number {
@@ -62,17 +62,6 @@ export function judge(card: Card): Judgement {
  */
 export function isValidCard(value: unknown): value is Card {
 	return (
-		Array.isArray(value) &&
-		value.length === 5 &&
-		value.every(
-			col =>
-				Array.isArray(col) &&
-				col.length === 5 &&
-				col.every(cell => {
-					if (typeof cell !== "object" || cell === null) return false
-					const candidate = cell as {value?: unknown; marked?: unknown}
-					return (typeof candidate.value === "number" || candidate.value === "FREE") && typeof candidate.marked === "boolean"
-				}),
-		)
+		Array.isArray(value) && value.length === 5 && value.every(col => Array.isArray(col) && col.length === 5 && col.every((cell: unknown) => typeof cell === "object" && cell !== null && "value" in cell && "marked" in cell && (typeof cell.value === "number" || cell.value === "FREE") && typeof cell.marked === "boolean"))
 	)
 }

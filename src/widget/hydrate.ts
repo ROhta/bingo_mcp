@@ -1,4 +1,4 @@
-import type {GameState} from "../shared/types"
+import type {GameState} from "../shared/types.ts"
 
 // NumberList が読み書きする localStorage キーと一致させる
 const REMAIN_KEY = "remainNumberList"

@@ -1,5 +1,5 @@
-import {generateCard, judge, markNumber, randomIndex} from "../widget/card.js"
-import type {Card, GameState} from "../shared/types.js"
+import {generateCard, judge, markNumber, randomIndex} from "../widget/card.ts"
+import type {Card, GameState} from "../shared/types.ts"
 
 /** 新規ゲームの初期状態（remain=1..75, history=空, 新しい5×5カード）。 */
 export function freshGame(): GameState {
@@ -20,7 +20,7 @@ export function drawFromState(game: GameState): GameState {
 	const index = randomIndex(game.remain.length)
 	const drawn = game.remain[index]!
 	return {
-		remain: game.remain.filter((_, i) => i !== index),
+		remain: game.remain.toSpliced(index, 1),
 		history: [...game.history, drawn],
 		card: markNumber(game.card, drawn),
 	}

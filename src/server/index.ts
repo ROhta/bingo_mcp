@@ -3,12 +3,10 @@ import {StdioServerTransport} from "@modelcontextprotocol/server/stdio"
 import {registerAppResource, registerAppTool, RESOURCE_MIME_TYPE} from "@modelcontextprotocol/ext-apps/server"
 import {readFile} from "node:fs/promises"
 import path from "node:path"
-import {fileURLToPath} from "node:url"
 import {z} from "zod"
-import {describeDraw, drawFromState, freshGame} from "./game.js"
-import type {GameState} from "../shared/types.js"
+import {describeDraw, drawFromState, freshGame} from "./game.ts"
+import type {GameState} from "../shared/types.ts"
 
-const here = path.dirname(fileURLToPath(import.meta.url))
 const RESOURCE_URI = "ui://bingo/board"
 
 // 単一盤面ポリシー（設計書 §9）。stateful HTTP 化（複数セッション分離）は Task 11。
@@ -25,7 +23,7 @@ const gameStateSchema = z.object({
 const server = new McpServer({name: "bingo-mcp", version: "0.1.0"})
 
 registerAppResource(server, RESOURCE_URI, RESOURCE_URI, {mimeType: RESOURCE_MIME_TYPE}, async () => {
-	const html = await readFile(path.join(here, "../../dist/mcp-app.html"), "utf-8")
+	const html = await readFile(path.join(import.meta.dirname, "../../dist/mcp-app.html"), "utf-8")
 	return {contents: [{uri: RESOURCE_URI, mimeType: RESOURCE_MIME_TYPE, text: html}]}
 })
 
@@ -57,7 +55,7 @@ registerAppTool(
 		_meta: {ui: {resourceUri: RESOURCE_URI}},
 	},
 	async ({state}) => {
-		const current = state as GameState
+		const current: GameState = state
 		game = current
 		const latest = current.history.at(-1)
 		return {content: [{type: "text", text: latest ? `抽選: ${latest}` : "同期しました。"}], structuredContent: current}

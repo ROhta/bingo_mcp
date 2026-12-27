@@ -1,11 +1,21 @@
-import {describe, expect, test} from "vite-plus/test"
+import {describe, expect, test, vi} from "vite-plus/test"
 import {generateCard, isValidCard, judge, lineCells, markNumber, randomIndex} from "./card.ts"
 import {COLUMN_RANGES} from "../shared/types.ts"
 import {testCard} from "./testCard.ts"
 
 describe("randomIndex", () => {
-	test("maxExclusive=1 は常に 0（floor で上端 maxExclusive に達しない契約）", () => {
+	test("maxExclusive=1 は常に 0", () => {
 		for (let i = 0; i < 100; i++) expect(randomIndex(1)).toBe(0)
+	})
+	test("偏りの原因になる値は引き直す", () => {
+		const values = [0xffffffff, 0xfffffffe]
+		const spy = vi.spyOn(crypto, "getRandomValues").mockImplementation(array => {
+			;(array as Uint32Array)[0] = values.shift()!
+			return array
+		})
+		expect(randomIndex(3)).toBe(2)
+		expect(spy).toHaveBeenCalledTimes(2)
+		spy.mockRestore()
 	})
 })
 
@@ -48,6 +58,9 @@ describe("markNumber", () => {
 		expect(marked[0]![0]!.marked).toBe(true)
 		expect(card[0]![0]!.marked).toBe(false)
 		expect(marked[0]![0]).not.toBe(card[0]![0])
+	})
+	test("続けてマークしても、前のマークを保持する", () => {
+		expect(markNumber(markNumber(testCard(), 1), 16)).toEqual(testCard(1, 16))
 	})
 	test("存在しない値は何も変えない", () => {
 		const card = testCard()

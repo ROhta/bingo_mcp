@@ -2,8 +2,13 @@ import {type Card, type Cell, COLUMN_RANGES, type Judgement, type Line} from "..
 
 /** [0, maxExclusive) の乱数。剰余だと小さい値に偏るため、本家 NumberList と同じく 0〜1 に正規化して写像する。 */
 export function randomIndex(maxExclusive: number): number {
-	const [random = 0] = crypto.getRandomValues(new Uint32Array(1))
-	return Math.floor((random / 2 ** 32) * maxExclusive)
+	// maxExclusive の倍数に収まらない値は引き直し、余りの偏りを防ぐ
+	const limit = 2 ** 32 - (2 ** 32 % maxExclusive)
+	let random: number
+	do {
+		;[random = 0] = crypto.getRandomValues(new Uint32Array(1))
+	} while (random >= limit)
+	return random % maxExclusive
 }
 
 function pickFiveDistinct(min: number, max: number): number[] {

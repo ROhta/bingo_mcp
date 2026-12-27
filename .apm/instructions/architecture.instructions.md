@@ -29,7 +29,7 @@ Claude のグラフィカルクライアント（claude.ai web / Claude Desktop�
 エントロピー源は `crypto.getRandomValues` を使い、`Math.random()` は使わない。
 
 - `Math.random()` は実装依存 PRNG で予測可能。抽選機としては「操作できない」ことに意味がある。本家も `crypto` を使うため分布を一致させる。
-- 切り出しは `value % maxExclusive`。`%` だけでは低インデックスに偏るため、`maxExclusive` の倍数に収まらない `value` は引き直して偏りをなくす。本家 `generateRandomNumber` も同じ方式（vendored の版が古い間は `Math.floor((value / 2 ** 32) * n)` で、誤差は ~10⁻⁸）。
+- 切り出しは `value % maxExclusive`。`%` だけでは低インデックスに偏るため、`maxExclusive` の倍数に収まらない `value` は引き直して偏りをなくす。本家 `generateRandomNumber` も同じ方式。
 - 返り値は常に `[0, maxExclusive)` に収まる（剰余のため）。配列範囲外アクセスを踏まない。
 
 ## 状態の検証境界（書き込み厳格・読み取り寛容）

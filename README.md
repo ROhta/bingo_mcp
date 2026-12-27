@@ -6,7 +6,8 @@ bingo を MCP Apps で呼ぶ。チャットで「ビンゴやりたい」と言�
 
 ## ドキュメント
 
-このリポジトリ固有の指示・設計（アーキテクチャ・乱数の公平性・状態検証境界・widget ビルド）は AI エージェント向け指示と共通化し、[`.apm/instructions/`](.apm/instructions/) 配下に集約している。これらは [microsoft/apm](https://github.com/microsoft/apm)（Agent Package Manager）で管理され、`apm compile` で Claude Code / Codex / GitHub Copilot 向けファイル（`CLAUDE.md` / `AGENTS.md` / `.claude/rules/` / `.github/instructions/`）に展開される。
+このリポジトリ固有の指示・設計（アーキテクチャ・乱数の公平性・状態検証境界・widget ビルド）は AI エージェント向け指示と共通化し、[`.apm/instructions/`](.apm/instructions/) 配下に集約している。これらは [microsoft/apm](https://github.com/microsoft/apm)（Agent Package Manager）で管理され、`apm compile` で Claude Code /
+Codex / GitHub Copilot 向けファイル（`CLAUDE.md` / `AGENTS.md` / `.claude/rules/` / `.github/instructions/`）に展開される。
 
 | ファイル                                                         | 内容                                                                      |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------- |

@@ -1,4 +1,4 @@
-import {describe, expect, test} from "vitest"
+import {describe, expect, test} from "vite-plus/test"
 import {generateCard, isValidCard, judge, lineCells, markNumber, randomIndex} from "./card"
 import {COLUMN_RANGES, type Card} from "../shared/types"
 

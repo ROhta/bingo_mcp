@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {beforeEach, describe, expect, test} from "vitest"
+import {beforeEach, describe, expect, test} from "vite-plus/test"
 import {seedLocalStorage} from "./hydrate"
 import NumberList from "@vendor/bingo/numberList"
 

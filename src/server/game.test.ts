@@ -1,4 +1,4 @@
-import {describe, expect, test} from "vitest"
+import {describe, expect, test} from "vite-plus/test"
 import {describeDraw, drawFromState, freshGame} from "./game"
 import {isValidCard} from "../widget/card"
 import type {Card} from "../shared/types"

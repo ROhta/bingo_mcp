@@ -24,7 +24,8 @@ pnpm install --frozen-lockfile
 ```bash
 pnpm build       # build:widget(esbuild) → dist/mcp-app.html、build:server(tsc) → dist/server
 pnpm typecheck   # tsc --noEmit
-pnpm test        # vitest
+pnpm test        # vp test（vitest）
+pnpm check       # 整形・lint・型チェックの総合確認
 ```
 
 ## MCP サーバーとしての起動
@@ -33,10 +34,13 @@ pnpm test        # vitest
 
 ## Lint / 整形
 
-- eslint と prettier が git commit 時に husky `pre-commit` ＋ lint-staged で発火する。
-- prettier 設定と lint-staged 設定は `package.json` に集約（一覧性優先、設定ファイルを増やさない）。
-- eslint は独自ルールを最小化し recommend 準拠（`eslint.config.mjs`、flat config）。widget=browser / server=node でディレクトリ別に globals を当てる。
-- **eslint / vitest は `.gitignore` を見ない**ため、APM 生成物（`.claude/` `.agents/` `.codex/` `.github/`）と `apm_modules/`・`vendor/` を明示的に探索対象外にすること（eslint は `ignores`、vitest は `include: ["src/**/*.test.ts"]` で自前テストに限定）。これを怠ると `apm install` 後に生成物が lint/test されて大量に失敗する。prettier はデフォルトで `.gitignore` を尊重するため別途 `.prettierignore` で補う。
+- Vite+（`vp`）に一本化する。Lint は Oxlint（`pnpm lint`）、整形は Oxfmt（`pnpm format`）、型チェック込みの総合確認は `pnpm check`。
+- git commit 時は `.vite-hooks/pre-commit` の `vp staged` が発火する（`prepare` の `vp config` で有効化）。
+- Lint・整形・テスト・staged の設定は `vite.config.ts` に集約する（一覧性優先、設定ファイルを増やさない）。
+- Oxlint は独自ルールを最小化し、correctness カテゴリと旧 eslint / typescript-eslint の recommended 相当に準拠する。widget=browser / server=node でディレクトリ別に env を当てる。
+- TypeScript は 7 系を使う。typescript-eslint は TypeScript 7 に未対応のため使わない。
+- **APM 生成物（`.claude/` `.agents/` `.codex/` `.github/`、各階層の `AGENTS.md` / `CLAUDE.md`）と `apm_modules/`・`vendor/` は `vite.config.ts` の `ignorePatterns` で探索対象外にする**こと。テストも `include: ["src/**/*.test.ts"]` で自前テストに限定する。これを怠ると `apm install` 後に生成物が lint / test
+  されて大量に失敗する。
 
 ## tsconfig
 

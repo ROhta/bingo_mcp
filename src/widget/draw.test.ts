@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {beforeEach, describe, expect, test} from "vitest"
+import {beforeEach, describe, expect, test} from "vite-plus/test"
 import {drawNext} from "./draw"
 import NumberList from "@vendor/bingo/numberList"
 

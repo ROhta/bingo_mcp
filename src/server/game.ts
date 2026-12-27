@@ -1,7 +1,6 @@
 import {generateCard, judge, markNumber, randomIndex} from "../widget/card.ts"
 import type {Card, GameState} from "../shared/types.ts"
 
-/** 新規ゲームの初期状態（remain=1..75, history=空, 新しい5×5カード）。 */
 export function freshGame(): GameState {
 	return {
 		remain: Array.from({length: 75}, (_, index) => index + 1),
@@ -10,11 +9,7 @@ export function freshGame(): GameState {
 	}
 }
 
-/**
- * チェックポイント上で1つ抽選する純関数（チャット駆動 draw_number 用）。
- * 残りが空ならそのまま返す（同一参照）。引いた番号はカードにあればマークする。
- * RNG はウィジェットの NumberList と等価（crypto による実用上ほぼ一様な乱数。randomIndex 参照）。
- */
+/** 残りが空なら同じ参照を返す。 */
 export function drawFromState(game: GameState): GameState {
 	if (game.remain.length === 0) return game
 	const index = randomIndex(game.remain.length)
@@ -26,14 +21,9 @@ export function drawFromState(game: GameState): GameState {
 	}
 }
 
-/**
- * 抽選結果をモデルがそのまま伝えられる文章にする（draw_number の戻りテキスト用）。
- * カードのヒット/ミスを明示し、ヒット時は「自動マーク済み」と伝えることで、
- * モデルが「タップしてマークして」と誤案内するのを防ぐ。card は markNumber 適用後を渡す。
- */
+/** card は番号をマークした後のもの。モデルが「タップして」と誤案内しないよう、自動マーク済みと明示する。 */
 export function describeDraw(card: Card, drawn: number): string {
-	const onCard = card.some(column => column.some(cell => cell.value === drawn))
-	if (!onCard) return `${drawn} を抽選。カードにはありませんでした。`
+	if (!card.flat().some(cell => cell.value === drawn)) return `${drawn} を抽選。カードにはありませんでした。`
 	const {bingoLines, reachLines} = judge(card)
 	const status = bingoLines.length ? " 🎉 ビンゴ！" : reachLines.length ? ` リーチ ${reachLines.length}！` : ""
 	return `${drawn} を抽選。カードにあったので自動でマークしました。${status}`

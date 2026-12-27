@@ -20,7 +20,7 @@ Claude のグラフィカルクライアント（claude.ai web / Claude Desktop�
 依存しているのは `ROhta/bingo` 全体ではなく **`numberList.ts` 1 ファイルと mp3 2 つだけ**。
 
 - **widget 側だけ**が `@vendor/bingo/numberList` を import して実行し、本家の抽選挙動を忠実に再現する。
-- **server 側**は `NumberList` を import せず、`src/widget/card.ts` の `randomIndex` を使って抽選する（`drawFromState`）。`randomIndex` は本家 `NumberList.generateRandomNumber` の式を「import せず再現」したもの。
+- **server 側**は `NumberList` を import せず、`src/widget/card.ts` の `randomIndex` を使って抽選する（`drawFromState`）。`randomIndex` は本家 `NumberList.generateRandomNumber` の方式を「import せず再現」したもの。
 - これにより server は submodule のチェックアウト無しでもビルド・抽選できる。
 - alias 配線は **3 箇所**: `tsconfig.json`（paths＋include）/ `esbuild.mjs`（alias）/ `vite.config.ts`（resolve.alias）。いずれも絶対パス化する（cwd 依存回避）。
 
@@ -29,9 +29,8 @@ Claude のグラフィカルクライアント（claude.ai web / Claude Desktop�
 エントロピー源は `crypto.getRandomValues` を使い、`Math.random()` は使わない。
 
 - `Math.random()` は実装依存 PRNG で予測可能。抽選機としては「操作できない」ことに意味がある。本家も `crypto` を使うため分布を一致させる。
-- 切り出しは剰余 `%` ではなく `Math.floor((value / 2 ** 32) * maxExclusive)`（floor-normalize）。`%` は低インデックスに偏る剰余バイアスがあるが、floor-normalize は偏りを範囲全体に分散し、`n ≤ 75` では誤差 ~10⁻⁸ と無視できる。本家 `generateRandomNumber` と同方式。
-- 返り値は常に `[0, maxExclusive)` に収まる（u32 最大でも `(2³²-1)/2³² < 1` のため `floor` で `maxExclusive` 未満）。配列範囲外アクセスを踏まない。
-- 避けているのは `Math.random()`（エントロピー源）であって `Math.floor`（切り捨て）は問題なく使う。
+- 切り出しは `value % maxExclusive`。`%` だけでは低インデックスに偏るため、`maxExclusive` の倍数に収まらない `value` は引き直して偏りをなくす。本家 `generateRandomNumber` も同じ方式（vendored の版が古い間は `Math.floor((value / 2 ** 32) * n)` で、誤差は ~10⁻⁸）。
+- 返り値は常に `[0, maxExclusive)` に収まる（剰余のため）。配列範囲外アクセスを踏まない。
 
 ## 状態の検証境界（書き込み厳格・読み取り寛容）
 

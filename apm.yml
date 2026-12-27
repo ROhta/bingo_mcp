@@ -12,6 +12,6 @@ includes: auto
 dependencies:
   mcp: []
   apm:
-    - ROhta/apm-config/base#1fe3518a3b05ae4c68db4ed91608cb446eea8e14
-    - ROhta/apm-config/mcp-toolkit#1fe3518a3b05ae4c68db4ed91608cb446eea8e14
-    - github/awesome-copilot/instructions/code-review-generic.instructions.md#83fe668a7c8a5eeed990af7b8e19bda8d73c120d
+    - ROhta/apm-config/base#d9acfd6e44e473b4a84aab1bd569592bec21fe6b
+    - ROhta/apm-config/typescript#d9acfd6e44e473b4a84aab1bd569592bec21fe6b
+    - ROhta/apm-config/mcp-toolkit#d9acfd6e44e473b4a84aab1bd569592bec21fe6b

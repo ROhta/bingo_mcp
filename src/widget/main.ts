@@ -1,8 +1,8 @@
 import {App} from "@modelcontextprotocol/ext-apps"
-import type {Card, GameState} from "../shared/types"
-import {isValidCard, judge, markNumber} from "./card"
-import {seedLocalStorage} from "./hydrate"
-import {drawNext} from "./draw"
+import type {Card, GameState} from "../shared/types.ts"
+import {isValidCard, judge, markNumber} from "./card.ts"
+import {seedLocalStorage} from "./hydrate.ts"
+import {drawNext} from "./draw.ts"
 import NumberList from "@vendor/bingo/numberList"
 import drumrollSound from "../../vendor/bingo/src/materials/drumroll.mp3"
 import cymbalsSound from "../../vendor/bingo/src/materials/cymbals.mp3"
@@ -63,9 +63,9 @@ function renderBoard(): void {
 			const span = document.createElement("span")
 			span.className = cell.marked ? "cell marked" : "cell"
 			span.textContent = String(cell.value)
-			row.appendChild(span)
+			row.append(span)
 		}
-		board.appendChild(row)
+		board.append(row)
 	}
 }
 
@@ -132,7 +132,7 @@ function revealWithSuspense(state: GameState): void {
 	setStatus("")
 	setLatest("？")
 	startDrumroll()
-	window.setTimeout(() => {
+	setTimeout(() => {
 		if (myGeneration !== generation) return // 途中で別 state が来ていたら破棄（古い state を戻さない）
 		stopDrumroll()
 		suspending = false
@@ -146,7 +146,7 @@ function revealWithSuspense(state: GameState): void {
 
 const app = new App({name: "Bingo", version: "0.1.0"})
 
-app.ontoolresult = result => {
+app.addEventListener("toolresult", result => {
 	const state = result.structuredContent as GameState | undefined
 	if (!state) return
 	const firstMount = !initialized
@@ -163,7 +163,7 @@ app.ontoolresult = result => {
 		const latest = state.history.at(-1)
 		setLatest(latest !== undefined ? String(latest) : "")
 	}
-}
+})
 
 // ボタンは本家式 start/stop: 押す→ドラムロール(溜め)継続、もう一度→停止＆数字公開(シンバル)
 element("draw").addEventListener("click", async () => {

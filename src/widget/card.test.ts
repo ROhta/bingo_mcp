@@ -1,6 +1,6 @@
 import {describe, expect, test} from "vite-plus/test"
-import {generateCard, isValidCard, judge, lineCells, markNumber, randomIndex} from "./card"
-import {COLUMN_RANGES, type Card} from "../shared/types"
+import {generateCard, isValidCard, judge, lineCells, markNumber, randomIndex} from "./card.ts"
+import {COLUMN_RANGES, type Card} from "../shared/types.ts"
 
 describe("randomIndex", () => {
 	test("maxExclusive=1 は常に 0（floor で上端 maxExclusive に達しない契約）", () => {
@@ -17,15 +17,15 @@ describe("generateCard", () => {
 	})
 	test("各列が B/I/N/G/O レンジ内の重複なし数値", () => {
 		const card = generateCard()
-		card.forEach((col, c) => {
+		for (const [c, col] of card.entries()) {
 			const [min, max] = COLUMN_RANGES[c]!
-			const values = col.map(cell => cell.value).filter((v): v is number => v !== "FREE")
-			values.forEach(v => {
+			const values = col.map(cell => cell.value).filter(v => v !== "FREE")
+			for (const v of values) {
 				expect(v).toBeGreaterThanOrEqual(min)
 				expect(v).toBeLessThanOrEqual(max)
-			})
+			}
 			expect(new Set(values).size).toBe(values.length)
-		})
+		}
 	})
 	test("中央(列2,行2)は FREE かつ marked", () => {
 		const card = generateCard()

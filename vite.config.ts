@@ -1,11 +1,11 @@
 import {defineConfig} from "vite-plus"
-import {fileURLToPath} from "node:url"
+import path from "node:path"
 
 // lint / fmt / test / staged の設定を集約する。ビルドは従来どおり esbuild.mjs（widget）と tsc（server）で行う。
 export default defineConfig({
 	resolve: {
 		alias: {
-			"@vendor/bingo/numberList": fileURLToPath(new URL("./vendor/bingo/src/ts/numberList.ts", import.meta.url)),
+			"@vendor/bingo/numberList": path.join(import.meta.dirname, "vendor/bingo/src/ts/numberList.ts"),
 		},
 	},
 	// 自前テストのみ対象に限定。APM 生成物（apm_modules/ 等の同梱 .test ファイル）や

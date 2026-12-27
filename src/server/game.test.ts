@@ -1,7 +1,7 @@
 import {describe, expect, test} from "vite-plus/test"
-import {describeDraw, drawFromState, freshGame} from "./game"
-import {isValidCard} from "../widget/card"
-import type {Card} from "../shared/types"
+import {describeDraw, drawFromState, freshGame} from "./game.ts"
+import {isValidCard} from "../widget/card.ts"
+import type {Card} from "../shared/types.ts"
 
 // テスト用カード: 列 B/I/N/G/O、中央 FREE。markedValues に含む値だけ marked。
 function cardWith(markedValues: number[]): Card {

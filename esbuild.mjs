@@ -1,6 +1,6 @@
 import * as esbuild from "esbuild"
 import {mkdir, readFile, writeFile} from "node:fs/promises"
-import {fileURLToPath} from "node:url"
+import path from "node:path"
 
 // widget を単一の HTML/JS にバンドルし、ui:// リソースとして配信する dist/mcp-app.html を生成。
 const result = await esbuild.build({
@@ -12,14 +12,14 @@ const result = await esbuild.build({
 	loader: {".mp3": "dataurl"}, // 演出音は data: URL でインライン化（CSP resourceDomains 回避）
 	// 相対 alias は cwd 依存になるため絶対パス化（vite.config.ts と同方式）
 	alias: {
-		"@vendor/bingo/numberList": fileURLToPath(new URL("./vendor/bingo/src/ts/numberList.ts", import.meta.url)),
+		"@vendor/bingo/numberList": path.join(import.meta.dirname, "vendor/bingo/src/ts/numberList.ts"),
 	},
 })
 
 const bundle = result.outputFiles[0]
 if (!bundle) throw new Error("esbuild produced no output")
 // バンドル JS 内に "</script>" が現れると HTML パーサが script を早期終了するためエスケープ
-const safeScript = bundle.text.replace(/<\/script>/gi, "<\\/script>")
+const safeScript = bundle.text.replaceAll(/<\/script>/gi, "<\\/script>")
 const template = await readFile("src/widget/index.html", "utf-8")
 await mkdir("dist", {recursive: true})
 // XSS 非該当: safeScript はビルド時に生成する自前の esbuild バンドル（外部/ユーザー入力ではない）。

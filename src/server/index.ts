@@ -9,16 +9,19 @@ import type {GameState} from "../shared/types.ts"
 
 const RESOURCE_URI = "ui://bingo/board"
 
-// 単一盤面ポリシー（設計書 §9）。stateful HTTP 化（複数セッション分離）は Task 11。
-let game: GameState | null = null
-
-// GameState の zod スキーマ
-const cellSchema = z.object({value: z.union([z.number(), z.literal("FREE")]), marked: z.boolean()})
 const gameStateSchema = z.object({
 	remain: z.array(z.number()),
 	history: z.array(z.number()),
-	card: z.array(z.array(cellSchema)),
+	card: z.array(z.array(z.object({value: z.union([z.number(), z.literal("FREE")]), marked: z.boolean()}))),
 })
+const boardTool = {outputSchema: gameStateSchema, _meta: {ui: {resourceUri: RESOURCE_URI}}}
+
+let game: GameState | null = null
+
+function respond(state: GameState, text: string): {content: [{type: "text"; text: string}]; structuredContent: GameState} {
+	game = state
+	return {content: [{type: "text", text}], structuredContent: state}
+}
 
 const server = new McpServer({name: "bingo-mcp", version: "0.1.0"})
 
@@ -27,77 +30,28 @@ registerAppResource(server, RESOURCE_URI, RESOURCE_URI, {mimeType: RESOURCE_MIME
 	return {contents: [{uri: RESOURCE_URI, mimeType: RESOURCE_MIME_TYPE, text: html}]}
 })
 
-registerAppTool(
-	server,
-	"start_bingo",
-	{
-		title: "ビンゴを開始",
-		description: "ビンゴ盤面を開く。既存があれば再開、無ければ新規。",
-		inputSchema: z.object({mode: z.enum(["resume", "fresh"]).optional()}),
-		outputSchema: gameStateSchema,
-		_meta: {ui: {resourceUri: RESOURCE_URI}},
-	},
-	async ({mode}) => {
-		const current = mode === "fresh" || game === null ? freshGame() : game
-		game = current
-		return {content: [{type: "text", text: "ビンゴ盤面を開きました。"}], structuredContent: current}
-	},
-)
+registerAppTool(server, "start_bingo", {...boardTool, title: "ビンゴを開始", description: "ビンゴ盤面を開く。既存があれば再開、無ければ新規。", inputSchema: z.object({mode: z.enum(["resume", "fresh"]).optional()})}, async ({mode}) => respond((mode === "fresh" ? null : game) ?? freshGame(), "ビンゴ盤面を開きました。"))
 
-registerAppTool(
-	server,
-	"sync_state",
-	{
-		title: "状態同期",
-		description: "ウィジェットからゲーム状態を保存する（抽選/マークの度に呼ばれる）。",
-		inputSchema: z.object({state: gameStateSchema}),
-		outputSchema: gameStateSchema,
-		_meta: {ui: {resourceUri: RESOURCE_URI}},
-	},
-	async ({state}) => {
-		const current: GameState = state
-		game = current
-		const latest = current.history.at(-1)
-		return {content: [{type: "text", text: latest ? `抽選: ${latest}` : "同期しました。"}], structuredContent: current}
-	},
-)
+registerAppTool(server, "sync_state", {...boardTool, title: "状態同期", description: "ウィジェットからゲーム状態を保存する（抽選/マークの度に呼ばれる）。", inputSchema: z.object({state: gameStateSchema})}, async ({state}) => {
+	const latest = state.history.at(-1)
+	return respond(state, latest ? `抽選: ${latest}` : "同期しました。")
+})
 
-registerAppTool(
-	server,
-	"reset_game",
-	{
-		title: "リセット",
-		description: "ゲームを初期化する。",
-		inputSchema: z.object({}),
-		outputSchema: gameStateSchema,
-		_meta: {ui: {resourceUri: RESOURCE_URI}},
-	},
-	async () => {
-		const current = freshGame()
-		game = current
-		return {content: [{type: "text", text: "リセットしました。"}], structuredContent: current}
-	},
-)
+registerAppTool(server, "reset_game", {...boardTool, title: "リセット", description: "ゲームを初期化する。", inputSchema: z.object({})}, async () => respond(freshGame(), "リセットしました。"))
 
 registerAppTool(
 	server,
 	"draw_number",
 	{
+		...boardTool,
 		title: "番号を抽選",
 		description: "次の番号を1つ抽選する（チャットからの「次引いて」用）。引いた番号はカードにあれば自動でマークされる。ユーザーにタップを促さず、戻り文（カードにあったか・リーチ/ビンゴ）をそのまま伝えること。",
 		inputSchema: z.object({}),
-		outputSchema: gameStateSchema,
-		_meta: {ui: {resourceUri: RESOURCE_URI}},
 	},
 	async () => {
 		const before = game ?? freshGame()
-		if (before.remain.length === 0) {
-			return {content: [{type: "text", text: "全て抽選済みです。"}], structuredContent: before}
-		}
-		const current = drawFromState(before)
-		game = current
-		const drawn = current.history.at(-1)!
-		return {content: [{type: "text", text: describeDraw(current.card, drawn)}], structuredContent: current}
+		const after = drawFromState(before)
+		return respond(after, after === before ? "全て抽選済みです。" : describeDraw(after.card, after.history.at(-1)!))
 	},
 )
 

@@ -4,12 +4,11 @@
 		<meta charset="utf-8" />
 		<title>Bingo</title>
 		<style>
-			/* ホストのテーマ(ライト/ダーク)に追従。色は変数に集約し、dark は :root の上書きのみで切替。 */
 			:root {
 				color-scheme: light dark;
 				--bg: #ffffff;
 				--fg: #1a1a1a;
-				--surface: #e2e8f0; /* セル・ボタンの地色 */
+				--surface: #e2e8f0;
 				--surface-fg: #1e293b;
 			}
 			@media (prefers-color-scheme: dark) {
@@ -62,7 +61,7 @@
 				font-weight: 700;
 				margin: 8px 0;
 				min-height: 2.5rem;
-				color: inherit; /* 背景に合わせて文字色が変わる(白背景=濃色 / 黒背景=白) */
+				color: inherit;
 			}
 			#status {
 				min-height: 1.2em;

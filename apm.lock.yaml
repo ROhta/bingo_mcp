@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-27T03:38:44.958921+00:00'
+generated_at: '2026-12-27T05:15:02.760675+00:00'
 apm_version: 1.0.2
 manifest_targets:
 - claude
@@ -595,7 +595,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f52fafb09999fc8965afd1f5548d0d6ca226c56aabd964ed71de214b99b626d6
+  content_hash: sha256:9f82a19da6c2f549eb827af6214dc1f55b1fda173df8dd5d097bf491a0bbb569
 - kind: project-relative
   target: claude
   value: .claude/rules/mcp-servers.md
@@ -613,7 +613,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:571da951219fba4961740815e63c5bbf48ab06daad1bd8dd8b18f2de258f8411
+  content_hash: sha256:2ea51049f5f559e3fb47cb49a7e8d03c4a1b35a46e718d44396b0f95b75bc85d
 - kind: project-relative
   target: claude
   value: .claude/skills/brainstorming
@@ -2638,7 +2638,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e4769d2844e43833abb445168f1598835802870f14b67182106aa9a1255ddb99
+  content_hash: sha256:e8fdfb518fae9f81f75d0f27e23c54b9c17dae72638c75813929fe091b9f6fc6
 - kind: project-relative
   target: copilot
   value: .github/instructions/code-review-generic.instructions.md
@@ -2665,7 +2665,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4f557bc853f76954e6dec5fbeded8bae59bb257e2519270097f380354e8638d1
+  content_hash: sha256:89b79f66a89b806ce46a418acd04b0e5b35e66f8f2d5bd00cb89e94c863722e6
 - kind: project-relative
   target: copilot
   value: .github/instructions/language.instructions.md
@@ -2719,7 +2719,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:5b625c9df714cc12f66838cfa18d5e7aaefa1d9d17683b528eeefc78b39d76f8
+  content_hash: sha256:e9b9cd3784d6f651a8766479eb5bda2fafb0d1c04290c35be1e790df308a600c
 - kind: uri
   target: mcp
   value: chrome-devtools
@@ -2893,8 +2893,8 @@ local_deployed_files:
 - .github/instructions/development.instructions.md
 - .github/instructions/widget.instructions.md
 local_deployed_file_hashes:
-  .claude/rules/development.md: sha256:f52fafb09999fc8965afd1f5548d0d6ca226c56aabd964ed71de214b99b626d6
-  .claude/rules/widget.md: sha256:571da951219fba4961740815e63c5bbf48ab06daad1bd8dd8b18f2de258f8411
-  .github/instructions/architecture.instructions.md: sha256:e4769d2844e43833abb445168f1598835802870f14b67182106aa9a1255ddb99
-  .github/instructions/development.instructions.md: sha256:4f557bc853f76954e6dec5fbeded8bae59bb257e2519270097f380354e8638d1
-  .github/instructions/widget.instructions.md: sha256:5b625c9df714cc12f66838cfa18d5e7aaefa1d9d17683b528eeefc78b39d76f8
+  .claude/rules/development.md: sha256:9f82a19da6c2f549eb827af6214dc1f55b1fda173df8dd5d097bf491a0bbb569
+  .claude/rules/widget.md: sha256:2ea51049f5f559e3fb47cb49a7e8d03c4a1b35a46e718d44396b0f95b75bc85d
+  .github/instructions/architecture.instructions.md: sha256:e8fdfb518fae9f81f75d0f27e23c54b9c17dae72638c75813929fe091b9f6fc6
+  .github/instructions/development.instructions.md: sha256:89b79f66a89b806ce46a418acd04b0e5b35e66f8f2d5bd00cb89e94c863722e6
+  .github/instructions/widget.instructions.md: sha256:e9b9cd3784d6f651a8766479eb5bda2fafb0d1c04290c35be1e790df308a600c
